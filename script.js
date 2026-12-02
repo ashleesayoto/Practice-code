@@ -1,433 +1,113 @@
-// ================================
-// 1. PRODUCT DATA
-// ================================
-// Each product has an ID, name, category, price, description, and image.
-const products = [
-    {
-        id: 1, name: "Spanish latte", category: "Coffee", price: 145,
-        description: "Espresso, milk & a little sweetness",
-        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85",
-        tag: "Bestseller"
-    },
-    {
-        id: 2, name: "Classic latte", category: "Coffee", price: 130,
-        description: "Smooth espresso meets silky milk",
-        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 3, name: "Iced americano", category: "Coffee", price: 110,
-        description: "Bold, bright & refreshingly simple",
-        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 4, name: "Caramel macchiato", category: "Coffee", price: 155,
-        description: "Vanilla milk, espresso & caramel",
-        image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=85",
-        tag: "Sweet pick"
-    },
-    {
-        id: 5, name: "Mocha", category: "Coffee", price: 150,
-        description: "Rich chocolate. Real espresso.",
-        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 6, name: "Cold brew", category: "Coffee", price: 135,
-        description: "Slow-steeped for 18 smooth hours",
-        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 7, name: "Matcha latte", category: "Non-coffee", price: 145,
-        description: "Earthy matcha with creamy milk",
-        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 8, name: "Chocolate milk", category: "Non-coffee", price: 120,
-        description: "Creamy chocolate goodness",
-        image: "https://images.unsplash.com/photo-1542990253-0b8be8a1f9a5?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 9, name: "Butter croissant", category: "Pastries", price: 85,
-        description: "Warm, flaky and freshly baked",
-        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 10, name: "Chocolate muffin", category: "Pastries", price: 75,
-        description: "Soft muffin with chocolate chips",
-        image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 11, name: "Coffee & croissant", category: "Combos", price: 205,
-        description: "Your favorite latte with a croissant",
-        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85"
-    },
-    {
-        id: 12, name: "Mocha & muffin", category: "Combos", price: 210,
-        description: "A sweet pairing for your day",
-        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=85"
-    }
-];
+/* =====================================================================
+   EDIT EVERYTHING HERE  –  put your images/files in an "assets" folder
+   next to this file and reference them like "assets/photo.jpg"
+   ===================================================================== */
+const CONFIG = {
+  name: "Ashlee Faith Sayoto",
+  role: "Backend Developer · Freelancer · Mentor",
+  brand: "Sayoto · SVGA",
+  photo: "assets/photo.jpg",              // framed photo on the wall (leave "" for placeholder)
+  phone: "+63 936 956 4055",
+  email: "ashleefaithsayoto.it@gmail.com",
+  stickyNote: "Call me!<br>+63 938 367 3347<br><u>get in touch →</u>",
+  socials: [
+    {label:"GitHub", url:"https://github.com/ashleefaithsayotoit-cloud"},
+    {label:"LinkedIn", url:"https://www.linkedin.com/in/ashlee-faith-sayoto-20a42a432/"},
+    {label:"Facebook", url:"https://www.facebook.com/profile.php?id=61586511876210"}
+  ],
+  readme: "Welcome to my desktop! Double-click the icons to explore my work. Everything here is editable in the CONFIG block of index.html.",
+  about: {
+    photo: "assets/about.jpg",
+    text: ["Hi, I'm Ashlee, a backend developer based in the Philippines.",
+           "I build web apps, freelance for clients, and mentor aspiring developers."],
+    skills: ["JavaScript","TypeScript","Node.js","PHP","Laravel","MySQL","MongoDB","Git"]
+  },
+  resume: { file: "assets/resume.pdf", summary: "Download my latest resume below.",
+    jobs: [{when:"2022 – Present", title:"Freelance Backend Developer", desc:"Websites and systems for local and international clients."},
+           {when:"2020 – 2022", title:"Junior Developer", desc:"Company name here."}] },
+  projects: [
+    {title:"Project One", desc:"Short description of what it does.", image:"assets/project1.jpg", link:"https://example.com", tags:["React","Node"]},
+    {title:"Project Two", desc:"Short description of what it does.", image:"assets/project2.jpg", link:"https://example.com", tags:["Laravel","MySQL"]}
+  ],
+  services: [
+    {icon:"🌐", title:"Web Development", desc:"Responsive, fast websites."},
+    {icon:"⚙️", title:"Custom Systems", desc:"Inventory, booking, POS, dashboards."},
+    {icon:"🎓", title:"Mentoring", desc:"1-on-1 coaching for new developers."}
+  ],
+  achievements: [
+    {year:"2024", title:"Hackathon Finalist", desc:"What you did.", image:""},
+    {year:"2023", title:"Certification", desc:"Issuer name.", image:""}
+  ],
+  files: [                                   // "My Computer" – any downloadable files
+    {name:"Resume.pdf", file:"assets/resume.pdf"},
+    {name:"Certificate.pdf", file:"assets/certificate.pdf"}
+  ],
+  apps: [                                    // "My Apps" – live apps you built
+    {icon:"📱", name:"App One", url:"https://example.com"},
+    {icon:"🛒", name:"App Two", url:"https://example.com"}
+  ]
+};
 
-// ================================
-// 2. VARIABLES AND ELEMENTS
-// ================================
-let selectedCategory = "Coffee";
-let currentView = "menu";
-let cart = [];
-let favorites = [];
-let selectedProduct = null;
-let selectedCartId = null;
-let nextCartId = 1;
+/* ======================= engine (no need to edit) ======================= */
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const img=(src,cls="")=>src?`<img class="${cls}" src="${esc(src)}" alt="" onerror="this.remove()">`:"";
+const C=CONFIG;
+const chips=a=>`<div class="chips">${(a||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
+const lnk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 
-const productGrid = document.getElementById("product-grid");
-const cartItems = document.getElementById("cart-items");
+const APPS={
+ computer:{icon:"🖥️",title:"My Computer",html:()=>`<h2>My Files</h2>${C.files.map(f=>`<a class="file" href="${esc(f.file)}" download>📄 ${esc(f.name)}</a>`).join("")}`},
+ apps:{icon:"💾",title:"My Apps",html:()=>`<h2>My Apps</h2>${C.apps.map(a=>`<a class="file" href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon} ${esc(a.name)}</a>`).join("")}`},
+ guestbook:{icon:"📖",title:"Guestbook",html:()=>{
+   const L=gb();return `<h2>Sign my guestbook</h2><input id="gbn" placeholder="Your name"><textarea id="gbm" rows="3" placeholder="Leave a message"></textarea><button class="btn" onclick="signGb()">Sign</button><div id="gbl" style="margin-top:12px">${gbHtml(L)}</div>`}},
+ readme:{icon:"📝",title:"readme.txt",html:()=>`<p style="font-family:monospace">${esc(C.readme)}</p>`},
+ about:{icon:"👤",title:"About Me",html:()=>`<div class="row">${img(C.about.photo,"me")}<div><h2>${esc(C.name)}</h2>${C.about.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div></div><h3>Skills</h3>${chips(C.about.skills)}`},
+ resume:{icon:"📜",title:"Resume",html:()=>`<h2>Resume</h2><p>${esc(C.resume.summary)}</p>${C.resume.jobs.map(j=>`<div class="card"><b>${esc(j.title)}</b><br><small>${esc(j.when)}</small><p>${esc(j.desc)}</p></div>`).join("")}<a class="file" href="${esc(C.resume.file)}" download>⬇️ Download resume</a>`},
+ achievements:{icon:"🏆",title:"Achievements",html:()=>`<h2>Achievements</h2>${C.achievements.map(a=>`<div class="card"><b>🏆 ${esc(a.title)}</b> <small>(${esc(a.year)})</small><p>${esc(a.desc)}</p>${img(a.image)}</div>`).join("")}`},
+ projects:{icon:"📁",title:"Projects",html:()=>`<h2>Projects</h2>${C.projects.map(p=>`<div class="card">${img(p.image)}<b>${esc(p.title)}</b><p>${esc(p.desc)}</p>${chips(p.tags)}${p.link?lnk(p.link,"View project →"):""}</div>`).join("")}`},
+ services:{icon:"🛠️",title:"What I Do",html:()=>`<h2>What I Do</h2>${C.services.map(s=>`<div class="card"><b>${s.icon} ${esc(s.title)}</b><p>${esc(s.desc)}</p></div>`).join("")}`},
+ contact:{icon:"✉️",title:"Contact",html:()=>`<h2>Get in touch</h2><p>📞 ${lnk("tel:"+C.phone.replace(/\s/g,""),C.phone)}</p><p>✉️ ${lnk("mailto:"+C.email,C.email)}</p>${C.socials.map(s=>`<p>🔗 ${lnk(s.url,s.label)}</p>`).join("")}`}
+};
+const ORDER=["computer","apps","guestbook","readme","about","resume","achievements","projects","services","contact"];
 
-// Format a number as Philippine peso currency.
-function peso(amount) {
-    return "₱" + amount.toFixed(2);
+// guestbook (stored in this browser only)
+function gb(){try{return JSON.parse(localStorage.getItem("gb")||"[]")}catch(e){return[]}}
+function gbHtml(L){return L.length?L.map(m=>`<div class="card"><b>${esc(m.n)}</b><p>${esc(m.m)}</p></div>`).join(""):"<p>No entries yet.</p>"}
+function signGb(){const n=$("#gbn").value.trim(),m=$("#gbm").value.trim();if(!n||!m)return;const L=gb();L.unshift({n,m});try{localStorage.setItem("gb",JSON.stringify(L))}catch(e){}$("#gbl").innerHTML=gbHtml(L);$("#gbm").value=""}
+
+// build UI
+$("#icons").innerHTML=ORDER.map(k=>`<button class="icon" ondblclick="openWin('${k}')" onclick="if(matchMedia('(pointer:coarse),(max-width:700px)').matches)openWin('${k}')"><i>${APPS[k].icon}</i>${esc(APPS[k].title.replace(".txt",".txt"))}</button>`).join("");
+$("#menu").innerHTML=ORDER.map(k=>`<button onclick="openWin('${k}')">${APPS[k].icon} ${esc(APPS[k].title)}</button>`).join("");
+$("#npName").textContent=C.name;$("#npRole").textContent=C.role;$("#brand").textContent=C.brand;
+$("#sticky").innerHTML=C.stickyNote;document.title=C.name+" – Portfolio";
+if(C.photo){const i=new Image();i.src=C.photo;i.alt=C.name;i.onload=()=>{$("#photoFrame").textContent="";$("#photoFrame").append(i)}}
+$("#startBtn").onclick=e=>{e.stopPropagation();$("#menu").classList.toggle("open")};
+document.addEventListener("click",()=>$("#menu").classList.remove("open"));
+const tick=()=>$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});tick();setInterval(tick,3e4);
+
+// window manager
+let z=10,n=0;const wins={};
+function openWin(k){
+  $("#menu").classList.remove("open");
+  if(wins[k]){front(k);return}
+  const a=APPS[k],w=document.createElement("div");w.className="win";
+  w.innerHTML=`<div class="bar"><span>${a.icon} ${esc(a.title)}</span><button aria-label="Close">✕</button></div><div class="body">${a.html()}</div>`;
+  const sc=$("#screen");sc.append(w);
+  w.style.left=(20+n*22)%120+"px";w.style.top=(14+n*22)%80+"px";n++;
+  w.querySelector("button").onclick=()=>closeWin(k);
+  w.addEventListener("pointerdown",()=>front(k));
+  drag(w,w.querySelector(".bar"));
+  const t=document.createElement("button");t.className="tb";t.textContent=a.title;t.onclick=()=>front(k);$("#tasks").append(t);
+  wins[k]={w,t};front(k);
 }
-
-// ================================
-// 3. DISPLAY PRODUCT CARDS
-// ================================
-function renderProducts() {
-    let visibleProducts = products;
-
-    if (currentView === "favorites") {
-        visibleProducts = products.filter(product => favorites.includes(product.id));
-    } else if (currentView === "offers") {
-        visibleProducts = products.filter(product => product.tag || product.category === "Combos");
-    } else {
-        visibleProducts = products.filter(product => product.category === selectedCategory);
-    }
-
-    const title = document.getElementById("section-title");
-    const count = document.getElementById("product-count");
-
-    if (currentView === "favorites") {
-        title.textContent = "Your favorite picks";
-        count.textContent = visibleProducts.length + " items";
-    } else if (currentView === "offers") {
-        title.textContent = "Today's special picks";
-        count.textContent = visibleProducts.length + " offers";
-    } else {
-        title.textContent = "Find your daily favorite";
-        count.textContent = visibleProducts.length + " items";
-    }
-
-    if (visibleProducts.length === 0) {
-        productGrid.innerHTML = '<p class="empty-cart">Nothing to show here yet. Tap the heart on a product to save it!</p>';
-        return;
-    }
-
-    productGrid.innerHTML = visibleProducts.map(product => `
-        <article class="product-card">
-            <div class="product-image">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
-                ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
-                <button class="favorite-button ${favorites.includes(product.id) ? "is-favorite" : ""}"
-                    data-favorite="${product.id}" aria-label="Add ${product.name} to favorites">
-                    ${favorites.includes(product.id) ? "♥" : "♡"}
-                </button>
-            </div>
-            <div class="product-info">
-                <h3>${product.name}</h3>
-                <p>${product.description}</p>
-                <span class="product-price">${peso(product.price)}</span>
-                <small class="product-hint">${product.category === "Pastries" ? "Freshly baked" : "Hot or iced · Customize"}</small>
-                <button class="add-button" data-add="${product.id}" aria-label="Add ${product.name}">+</button>
-            </div>
-        </article>
-    `).join("");
+function front(k){Object.values(wins).forEach(o=>o.t.classList.remove("on"));const o=wins[k];o.w.style.zIndex=++z;o.t.classList.add("on")}
+function closeWin(k){wins[k].w.remove();wins[k].t.remove();delete wins[k]}
+function drag(w,h){
+  h.addEventListener("pointerdown",e=>{
+    if(e.target.tagName==="BUTTON"||innerWidth<=700)return;
+    const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop,sc=$("#screen");
+    const mv=ev=>{w.style.left=Math.max(0,Math.min(sc.clientWidth-60,ev.clientX-sx))+"px";w.style.top=Math.max(0,Math.min(sc.clientHeight-60,ev.clientY-sy))+"px"};
+    const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);
+  });
 }
-
-// ================================
-// 4. CATEGORY AND SIDEBAR BUTTONS
-// ================================
-document.querySelectorAll(".category").forEach(button => {
-    button.addEventListener("click", () => {
-        selectedCategory = button.dataset.category;
-        currentView = "menu";
-
-        document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-
-        document.querySelectorAll(".side-link").forEach(item => item.classList.remove("selected"));
-        document.querySelector('[data-view="menu"]').classList.add("selected");
-
-        renderProducts();
-    });
-});
-
-document.querySelectorAll(".side-link").forEach(button => {
-    button.addEventListener("click", () => {
-        currentView = button.dataset.view;
-
-        document.querySelectorAll(".side-link").forEach(item => item.classList.remove("selected"));
-        button.classList.add("selected");
-
-        if (currentView === "menu") {
-            document.querySelectorAll(".category").forEach(item => {
-                item.classList.toggle("active", item.dataset.category === selectedCategory);
-            });
-        } else {
-            document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-        }
-
-        renderProducts();
-    });
-});
-
-// Event delegation handles Add and Favorite buttons in product cards.
-productGrid.addEventListener("click", event => {
-    const addButton = event.target.closest("[data-add]");
-    const favoriteButton = event.target.closest("[data-favorite]");
-
-    if (addButton) {
-        const product = products.find(item => item.id === Number(addButton.dataset.add));
-        openCustomize(product);
-    }
-
-    if (favoriteButton) {
-        const id = Number(favoriteButton.dataset.favorite);
-
-        if (favorites.includes(id)) {
-            favorites = favorites.filter(item => item !== id);
-        } else {
-            favorites.push(id);
-        }
-
-        renderProducts();
-    }
-});
-
-// ================================
-// 5. CUSTOMIZE A PRODUCT
-// ================================
-const customizeModal = document.getElementById("customize-modal");
-
-function openCustomize(product, cartId = null) {
-    selectedProduct = product;
-    selectedCartId = cartId;
-
-    document.getElementById("modal-product-name").textContent = "Customize " + product.name;
-    document.getElementById("modal-product-description").textContent = product.description;
-
-    // Reset choices whenever the customize window opens.
-    document.getElementById("size-select").value = "Regular";
-    document.getElementById("milk-select").value = "Regular milk";
-    document.getElementById("sweetness-select").value = "Regular sweetness";
-    document.getElementById("extra-select").value = "No extra shot";
-
-    if (cartId !== null) {
-        const cartProduct = cart.find(item => item.cartId === cartId);
-        if (cartProduct) {
-            document.getElementById("size-select").value = cartProduct.size;
-            document.getElementById("milk-select").value = cartProduct.milk;
-            document.getElementById("sweetness-select").value = cartProduct.sweetness;
-            document.getElementById("extra-select").value = cartProduct.extra;
-        }
-    }
-
-    customizeModal.hidden = false;
-}
-
-function closeCustomize() {
-    customizeModal.hidden = true;
-    selectedProduct = null;
-    selectedCartId = null;
-}
-
-document.getElementById("close-modal").addEventListener("click", closeCustomize);
-
-customizeModal.addEventListener("click", event => {
-    if (event.target === customizeModal) closeCustomize();
-});
-
-document.getElementById("add-customized").addEventListener("click", () => {
-    if (!selectedProduct) return;
-
-    const size = document.getElementById("size-select").value;
-    const milk = document.getElementById("milk-select").value;
-    const sweetness = document.getElementById("sweetness-select").value;
-    const extra = document.getElementById("extra-select").value;
-
-    let extraPrice = 0;
-    if (size === "Large") extraPrice += 25;
-    if (milk === "Oat milk") extraPrice += 20;
-    if (milk === "Almond milk") extraPrice += 25;
-    if (extra === "Extra espresso shot") extraPrice += 30;
-
-    if (selectedCartId !== null) {
-        const item = cart.find(product => product.cartId === selectedCartId);
-        if (item) {
-            item.size = size;
-            item.milk = milk;
-            item.sweetness = sweetness;
-            item.extra = extra;
-            item.extraPrice = extraPrice;
-        }
-    } else {
-        cart.push({
-            cartId: nextCartId++,
-            productId: selectedProduct.id,
-            name: selectedProduct.name,
-            image: selectedProduct.image,
-            basePrice: selectedProduct.price,
-            quantity: 1,
-            size,
-            milk,
-            sweetness,
-            extra,
-            extraPrice
-        });
-    }
-
-    closeCustomize();
-    renderCart();
-});
-
-// ================================
-// 6. SHOPPING CART AND QUANTITIES
-// ================================
-function renderCart() {
-    if (cart.length === 0) {
-        cartItems.innerHTML = '<div class="empty-cart">Your order is empty.<br>Choose something delicious!</div>';
-    } else {
-        cartItems.innerHTML = cart.map(item => {
-            const unitPrice = item.basePrice + item.extraPrice;
-            return `
-                <div class="cart-item">
-                    <img src="${item.image}" alt="${item.name}">
-                    <div>
-                        <div class="cart-item-top">
-                            <h3>${item.name}</h3>
-                            <span class="cart-item-price">${peso(unitPrice * item.quantity)}</span>
-                        </div>
-                        <p class="cart-details">${item.size} · ${item.milk} · ${item.sweetness}</p>
-                        <p class="cart-details">${item.extra}</p>
-                        <div class="cart-controls">
-                            <button class="customize-link" data-customize="${item.cartId}">✎ Customize</button>
-                            <div class="quantity-control">
-                                <button data-minus="${item.cartId}" aria-label="Decrease quantity">−</button>
-                                <span>${item.quantity}</span>
-                                <button class="plus" data-plus="${item.cartId}" aria-label="Increase quantity">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }).join("");
-    }
-
-    const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const subtotalAmount = cart.reduce((sum, item) => sum + (item.basePrice + item.extraPrice) * item.quantity, 0);
-
-    // Prices are treated as VAT-inclusive, so VAT is calculated as 12/112 of subtotal.
-    const vatAmount = subtotalAmount * 12 / 112;
-
-    document.getElementById("cart-count").textContent = itemCount;
-    document.getElementById("subtotal-items").textContent = itemCount;
-    document.getElementById("subtotal").textContent = peso(subtotalAmount);
-    document.getElementById("vat").textContent = peso(vatAmount);
-    document.getElementById("total").textContent = peso(subtotalAmount);
-    document.getElementById("payment-total").textContent = peso(subtotalAmount);
-}
-
-cartItems.addEventListener("click", event => {
-    const plus = event.target.closest("[data-plus]");
-    const minus = event.target.closest("[data-minus]");
-    const customize = event.target.closest("[data-customize]");
-
-    if (plus) {
-        const item = cart.find(product => product.cartId === Number(plus.dataset.plus));
-        if (item) item.quantity++;
-    }
-
-    if (minus) {
-        const id = Number(minus.dataset.minus);
-        const item = cart.find(product => product.cartId === id);
-        if (item) {
-            item.quantity--;
-            if (item.quantity <= 0) {
-                cart = cart.filter(product => product.cartId !== id);
-            }
-        }
-    }
-
-    if (customize) {
-        const item = cart.find(product => product.cartId === Number(customize.dataset.customize));
-        const product = products.find(product => product.id === item.productId);
-        if (item && product) openCustomize(product, item.cartId);
-        return;
-    }
-
-    renderCart();
-});
-
-document.getElementById("clear-cart").addEventListener("click", () => {
-    cart = [];
-    renderCart();
-});
-
-// ================================
-// 7. TAKE AWAY OR DINE IN
-// ================================
-document.querySelectorAll(".order-type-button").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll(".order-type-button").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-    });
-});
-
-// Show or hide the optional note field.
-document.getElementById("note-button").addEventListener("click", () => {
-    const note = document.getElementById("order-note");
-    note.hidden = !note.hidden;
-    if (!note.hidden) note.focus();
-});
-
-// ================================
-// 8. CHECKOUT AND PAYMENT
-// ================================
-const paymentModal = document.getElementById("payment-modal");
-
-document.getElementById("checkout-button").addEventListener("click", () => {
-    if (cart.length === 0) {
-        alert("Your cart is empty. Please add a product first.");
-        return;
-    }
-
-    document.getElementById("payment-message").textContent = "";
-    paymentModal.hidden = false;
-});
-
-document.getElementById("close-payment").addEventListener("click", () => {
-    paymentModal.hidden = true;
-});
-
-paymentModal.addEventListener("click", event => {
-    if (event.target === paymentModal) paymentModal.hidden = true;
-});
-
-document.getElementById("confirm-order").addEventListener("click", () => {
-    const method = document.getElementById("payment-method").value;
-    const orderType = document.querySelector(".order-type-button.active").dataset.type;
-    const note = document.getElementById("order-note").value.trim();
-
-    document.getElementById("payment-message").textContent =
-        `Demo order confirmed! ${orderType} · ${method}. Your order is ready to be processed.`;
-
-    // This is a front-end demonstration only. No real payment is collected.
-    console.log("Order details:", {
-        orderType,
-        paymentMethod: method,
-        note,
-        items: cart
-    });
-});
-
-// ================================
-// 9. START THE PAGE
-// ================================
-renderProducts();
-renderCart();
